@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c5a">
+  <title>รายงานกิจกรรมการตลาด | เชียงรายราม</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">CR</div>
+      <div>
+        <p class="eyebrow">CHIANGRAI RAM HOSPITAL</p>
+        <h1>รายงานกิจกรรมการตลาด</h1>
+        <p class="subhead">กรอกข้อมูลและส่งภาพกิจกรรมได้ในหน้าเดียว</p>
+        <p><a href="dashboard.html" style="color:#19709b;font-size:12px;font-weight:700;text-decoration:none">ดูภาพรวมกิจกรรม →</a></p>
+      </div>
+    </header>
+
+    <section class="notice" aria-label="คำแนะนำ">
+      <span aria-hidden="true">✦</span>
+      <p>กรุณากรอกข้อมูลให้ครบถ้วน ระบบจะบันทึกรายงานและจัดเก็บรูปภาพตามวันที่ส่งรายงาน</p>
+    </section>
+
+    <form id="report-form" novalidate>
+      <section class="form-card">
+        <div class="section-heading"><span>01</span><div><h2>ข้อมูลผู้รายงาน</h2><p>เพื่อใช้ประกอบการติดตามและสรุปผล</p></div></div>
+        <div class="form-grid">
+          <label>ชื่อ–นามสกุลผู้รายงาน <em>*</em><input name="reporter" required autocomplete="name" placeholder="เช่น นางสาวสมใจ ใจดี"></label>
+          <label>ทีม / หน่วยงาน <em>*</em><input name="team" required placeholder="เช่น ทีมการตลาด A"></label>
+          <label>วันที่ทำกิจกรรม <em>*</em><input id="activity-date" name="activityDate" type="date" required></label>
+          <label>ช่วงเวลา<input name="time" type="text" placeholder="เช่น 09.00–12.00 น."></label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-heading"><span>02</span><div><h2>รายละเอียดกิจกรรม</h2><p>บอกเราให้เห็นภาพของการลงพื้นที่</p></div></div>
+        <div class="form-grid">
+          <label>ประเภทกิจกรรม <em>*</em><select name="category" required><option value="">เลือกประเภทกิจกรรม</option><option>ส่งเสริมการย้ายสิทธิ์ประกันสังคม</option><option>ส่งเสริมโปรแกรมตรวจสุขภาพ</option><option>ส่งเสริมโปรแกรมวัคซีน</option><option>ประชาสัมพันธ์สิทธิการรักษา</option><option>เข้าพบกลุ่มสำนักงานประกันชีวิต</option><option>ประชาสัมพันธ์ 6 ศูนย์ 6 โรค</option><option>ส่งเสริมออกบูธประชาสัมพันธ์</option><option>ออกเยี่ยมลูกค้าเก่า</option><option>สนับสนุนกิจกรรมส่งเสริมแผนกอื่นในโรงพยาบาล</option></select></label>
+          <label>กลุ่มเป้าหมาย<select name="target"><option>ประชาชนทั่วไป</option><option>ผู้ประกันตน ม.33</option><option>ผู้ประกันตน ม.39</option><option>องค์กร / สถานประกอบการ</option><option>ลูกค้าเก่า</option><option>หน่วยงานภาครัฐ</option><option>อื่น ๆ</option></select></label>
+          <label class="wide">สถานที่ / หน่วยงาน <em>*</em><input name="place" required placeholder="เช่น ตลาดบ้านดู่เมืองใหม่ / บริษัท ABC จำกัด"></label>
+          <label class="wide">พื้นที่ / ตำบล / อำเภอ<input name="area" placeholder="เช่น ต.บ้านดู่ อ.เมืองเชียงราย"></label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-heading"><span>03</span><div><h2>ผลการดำเนินงาน</h2><p>กรอกเป็นตัวเลข หากไม่มีให้ใส่ 0</p></div></div>
+        <div class="metrics">
+          <label>ผู้เข้าถึง <small>คน</small><input name="reach" type="number" min="0" value="0"></label>
+          <label>ผู้สนใจ <small>คน</small><input name="interest" type="number" min="0" value="0"></label>
+          <label>Lead <small>ราย</small><input name="leads" type="number" min="0" value="0"></label>
+          <label>นัดหมาย / ส่งต่อ <small>เคส</small><input name="referrals" type="number" min="0" value="0"></label>
+          <label>ผลสำเร็จ <small>เคส</small><input name="success" type="number" min="0" value="0"></label>
+        </div>
+        <label class="block-label">สรุปผล / ปัญหา / สิ่งที่ต้องติดตาม<textarea name="detail" rows="4" placeholder="สรุปสิ่งที่ดำเนินการ ผลตอบรับ หรือข้อเสนอแนะ..."></textarea></label>
+      </section>
+
+      <section class="form-card">
+        <div class="section-heading"><span>04</span><div><h2>Feedback แยกตามช่องทาง</h2><p>ระบุจำนวนผลตอบรับจากแต่ละช่องทาง หากไม่มีให้ใส่ 0</p></div></div>
+        <div class="metrics feedback-metrics">
+          <label>Facebook<input name="fbFacebook" type="number" min="0" value="0"></label>
+          <label>Line OA<input name="fbLineOA" type="number" min="0" value="0"></label>
+          <label>TikTok<input name="fbTikTok" type="number" min="0" value="0"></label>
+          <label>การเดินตลาด<input name="fbMarketWalk" type="number" min="0" value="0"></label>
+          <label>เอเจนซี่<input name="fbAgency" type="number" min="0" value="0"></label>
+          <label>คนแนะนำ<input name="fbReferral" type="number" min="0" value="0"></label>
+          <label>อื่น ๆ<input name="fbOther" type="number" min="0" value="0"></label>
+        </div>
+      </section>
+
+      <section class="form-card photo-card">
+        <div class="section-heading"><span>05</span><div><h2>ภาพกิจกรรม</h2><p>แนบได้หลายภาพ หรือถ่ายภาพใหม่จากโทรศัพท์</p></div></div>
+        <div class="privacy-alert"><strong>ตรวจสอบข้อมูลในภาพก่อนแนบ</strong><p>ห้ามแนบภาพที่เห็นใบหน้า ชื่อ–นามสกุล เลข HN เวชระเบียน ป้ายข้อมูลผู้ป่วย หรือข้อมูลสุขภาพส่วนบุคคล หากจำเป็นต้องใช้ภาพ ให้ตัดหรือปิดบังข้อมูลดังกล่าวก่อน</p></div>
+        <label class="confirmation"><input id="privacy-check" type="checkbox" required><span>ข้าพเจ้ายืนยันว่าได้ตรวจสอบภาพก่อนแนบแล้ว <em>*</em></span></label>
+        <div class="upload-actions">
+          <label class="upload-button camera"><input id="camera-input" type="file" accept="image/*" capture="environment" multiple><span>⌁</span> ถ่ายรูป</label>
+          <label class="upload-button"><input id="gallery-input" type="file" accept="image/*" multiple><span>＋</span> เลือกจากอัลบั้ม</label>
+        </div>
+        <p class="upload-hint">รองรับ JPG, PNG, HEIC · สูงสุด 5 รูป · ไม่เกิน 10 MB ต่อรูป</p>
+        <div id="photo-preview" class="photo-preview" aria-live="polite"></div>
+      </section>
+
+      <div id="form-message" class="form-message" role="status"></div>
+      <button class="submit-button" type="submit">ส่งรายงาน <span>→</span></button>
+      <p class="required-note"><em>*</em> ช่องที่จำเป็นต้องกรอก</p>
+    </form>
+  </main>
+  <dialog id="success-dialog"><div class="success-icon">✓</div><h2>ส่งรายงานเรียบร้อย</h2><p id="success-copy"></p><button id="new-report" type="button">บันทึกรายงานใหม่</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
