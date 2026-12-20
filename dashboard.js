@@ -13,6 +13,32 @@ const colors = ['#1976d2','#1eb980','#e45da9','#12a9c1','#f6a51c','#7156d9','#ff
 let reports = [];
 const activityFilter = document.querySelector('#activity');
 const periodFilter = document.querySelector('#period');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let revealObserver = null;
+
+function observeRevealElements(root = document) {
+  if (!revealObserver) return;
+  root.querySelectorAll('.scroll-reveal:not(.is-observed)').forEach(element => {
+    element.classList.add('is-observed');
+    revealObserver.observe(element);
+  });
+}
+
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('reveal-enabled');
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('main > section').forEach((section, index) => {
+    section.classList.add('scroll-reveal');
+    section.style.setProperty('--reveal-delay', `${index % 2 ? 90 : 0}ms`);
+  });
+  observeRevealElements();
+}
 
 activities.forEach((name, index) => activityFilter.insertAdjacentHTML('beforeend', `<option value="${index}">${index + 1}. ${name}</option>`));
 
@@ -112,8 +138,9 @@ function draw() {
     : 'ยังไม่มีข้อมูล';
   document.querySelector('#count').textContent = `${items.length} รายการ`;
   document.querySelector('#cards').innerHTML = items.slice().reverse().slice(0,12).map(row =>
-    `<article class="card"><div class="content"><small>${escapeHtml(row.date || 'ไม่ระบุวันที่')}</small><h3>${escapeHtml(row.category)}</h3><footer>เข้าถึง <b>${row.reach.toLocaleString()}</b> คน <em>สนใจ ${row.leads.toLocaleString()}</em></footer></div></article>`
+    `<article class="card scroll-reveal"><div class="content"><small>${escapeHtml(row.date || 'ไม่ระบุวันที่')}</small><h3>${escapeHtml(row.category)}</h3><footer>เข้าถึง <b>${row.reach.toLocaleString()}</b> คน <em>สนใจ ${row.leads.toLocaleString()}</em></footer></div></article>`
   ).join('') || '<p>ยังไม่มีรายงานกิจกรรม</p>';
+  observeRevealElements(document.querySelector('#cards'));
 }
 
 function escapeHtml(value) { return value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
