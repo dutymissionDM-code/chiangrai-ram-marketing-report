@@ -52,6 +52,8 @@ function loadReports() {
     script.remove();
     if (error) {
       document.querySelector('#load-state').textContent = 'ยังโหลดข้อมูลไม่ได้ กรุณารีเฟรชหน้านี้';
+      document.querySelector('#retry-load').hidden = false;
+      draw();
       return;
     }
     reports = (data || []).map(row => ({
@@ -62,9 +64,11 @@ function loadReports() {
       leads: Number(row.leads || 0),
       referrals: Number(row.referrals || 0),
       success: Number(row.success || 0),
+      dashboardPhotos: Array.isArray(row.dashboardPhotos) ? row.dashboardPhotos.filter(id => /^[\w-]{10,}$/.test(String(id))).slice(0, 12) : [],
       feedback: row.feedback || {}
     })).filter(row => row.activity >= 0);
-    document.querySelector('#load-state').textContent = reports.length ? `${reports.length} รายงาน · แสดงเฉพาะยอดรวมกิจกรรม` : 'ยังไม่มีรายงานในระบบ';
+    document.querySelector('#load-state').textContent = reports.length ? `${reports.length} รายงาน · ยอดรวมกิจกรรมและภาพที่อนุมัติ` : 'ยังไม่มีรายงานในระบบ';
+    document.querySelector('#retry-load').hidden = true;
     draw();
   }
   window[callback] = data => finish(null, data);
@@ -138,7 +142,7 @@ function draw() {
     : 'ยังไม่มีข้อมูล';
   document.querySelector('#count').textContent = `${items.length} รายการ`;
   document.querySelector('#cards').innerHTML = items.slice().reverse().slice(0,12).map(row =>
-    `<article class="card scroll-reveal"><div class="content"><small>${escapeHtml(row.date || 'ไม่ระบุวันที่')}</small><h3>${escapeHtml(row.category)}</h3><footer>เข้าถึง <b>${row.reach.toLocaleString()}</b> คน <em>สนใจ ${row.leads.toLocaleString()}</em></footer></div></article>`
+    `<article class="card scroll-reveal">${row.dashboardPhotos.length ? `<div class="card-photos">${row.dashboardPhotos.slice(0,4).map(id => `<a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w640" alt="ภาพกิจกรรม ${escapeHtml(row.category)}" loading="lazy"></a>`).join('')}${row.dashboardPhotos.length > 4 ? `<span class="more-photos">+${row.dashboardPhotos.length - 4}</span>` : ''}</div>` : ''}<div class="content"><small>${escapeHtml(row.date || 'ไม่ระบุวันที่')}</small><h3>${escapeHtml(row.category)}</h3><footer>เข้าถึง <b>${row.reach.toLocaleString()}</b> คน <em>สนใจ ${row.leads.toLocaleString()}</em></footer></div></article>`
   ).join('') || '<p>ยังไม่มีรายงานกิจกรรม</p>';
   observeRevealElements(document.querySelector('#cards'));
 }
@@ -147,4 +151,6 @@ function escapeHtml(value) { return value.replace(/[&<>"']/g, char => ({'&':'&am
 activityFilter.addEventListener('change', draw);
 periodFilter.addEventListener('change', draw);
 document.querySelector('#clear').onclick = () => { activityFilter.value = 'all'; periodFilter.selectedIndex = 0; draw(); };
+document.querySelector('#retry-load').addEventListener('click', loadReports);
+document.querySelector('#refresh-dashboard').addEventListener('click', loadReports);
 loadReports();
